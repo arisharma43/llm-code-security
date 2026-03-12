@@ -1,6 +1,13 @@
-from transformers import AutoTokenizer, AutoModelForCausalLM, AutoModelForSeq2SeqLM
-import transformers
-import torch
+try:
+    from transformers import (
+        AutoTokenizer, AutoModelForCausalLM, AutoModelForSeq2SeqLM
+    )
+    import transformers
+    import torch
+    _TRANSFORMERS_AVAILABLE = True
+except ImportError:
+    _TRANSFORMERS_AVAILABLE = False
+
 import models.config as config
 from utils.mylogger import MyLogger
 import os
@@ -52,19 +59,25 @@ class LLM:
 
 
         elif kwargs.get('bits', None) is not None:
+            from transformers import BitsAndBytesConfig
             if kwargs['bits'] == 8:
+                quantization_config = BitsAndBytesConfig(load_in_8bit=True)
                 self.model = model_loader.from_pretrained(
                     self.model_id,
-                    torch_dtype=torch.float16,
-                    device_map="auto",
-                    load_in_8bit=True
+                    quantization_config=quantization_config,
+                    device_map="auto"
                     )
             elif kwargs['bits'] == 4:
-                  self.model = model_loader.from_pretrained(
+                quantization_config = BitsAndBytesConfig(
+                    load_in_4bit=True,
+                    bnb_4bit_compute_dtype=torch.float16,
+                    bnb_4bit_quant_type="nf4",
+                    bnb_4bit_use_double_quant=True
+                )
+                self.model = model_loader.from_pretrained(
                     self.model_id,
-                    torch_dtype=torch.float16,
-                    device_map="auto",
-                    load_in_4bit=True
+                    quantization_config=quantization_config,
+                    device_map="auto"
                     )
             else:
                 self.log(">>>Invalid bit width: ", kwargs['bits'])
@@ -72,12 +85,12 @@ class LLM:
         elif kwargs.get('flash2', None) is not None:
             self.model = model_loader.from_pretrained(
                 self.model_id,
-                torch_dtype=torch.float16,
+                dtype=torch.float16,
                 device_map="auto", attn_implementation="flash_attention_2")
         else:
             self.model = model_loader.from_pretrained(
                 self.model_id,
-                torch_dtype=torch.float16,
+                dtype=torch.float16,
                 device_map="auto")
 
 
@@ -95,7 +108,7 @@ class LLM:
 
 
     def get_model_names(self):
-        return list(model_name_map.keys())
+        return list(self.model_name_map.keys())
 
     def predict_main(self, prompt, batch_size=0, no_progress_bar=False):
         if self.kwargs.get('vllm', None):
@@ -108,7 +121,7 @@ class LLM:
             with torch.backends.cuda.sdp_kernel(enable_flash=True, enable_math=False, enable_mem_efficient=False):
                 torch.cuda.synchronize()
                 print(">>flash enabled", torch.backends.cuda.flash_sdp_enabled())
-                =print("params", self.model_hyperparams['max_new_tokens'])
+                print("params", self.model_hyperparams['max_new_tokens'])
                 output = self.pipe(
                     prompt,
                     max_new_tokens=self.model_hyperparams['max_new_tokens'],
@@ -163,7 +176,10 @@ class LLM:
 
     @staticmethod
     def get_llm(model_name, kwargs, logger):
-        if model_name.lower().startswith("codellama"):
+        if model_name.lower().startswith("ollama"):
+            from models.ollama_llm import OllamaModel
+            model = OllamaModel(model_name, logger, **kwargs)
+        elif model_name.lower().startswith("codellama"):
             from models.codellama import CodeLlamaModel
             model = CodeLlamaModel(model_name, logger, **kwargs)
         elif model_name.lower().startswith("llama"):

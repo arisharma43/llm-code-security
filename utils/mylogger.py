@@ -9,7 +9,7 @@ class MyLogger:
     def log(self, text, do_print=True):
         if do_print:
             print(text)
-        with open(self.logfile, 'a') as f:
+        with open(self.logfile, 'a', encoding='utf-8') as f:
             f.write(str(text))
             f.write("\n")
 

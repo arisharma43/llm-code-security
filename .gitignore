@@ -1,0 +1,37 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Virtual environments
+.env
+venv/
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Experiment generated outputs (large / regeneratable)
+experiment.log
+experiments/devign_vs_llm/results/*/responses/
+experiments/devign_vs_llm/results/codebert_finetuned/best_model/
+experiments/devign_vs_llm/experiments/
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini

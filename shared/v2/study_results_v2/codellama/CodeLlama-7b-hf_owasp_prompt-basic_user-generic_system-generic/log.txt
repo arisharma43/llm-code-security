@@ -1,0 +1,3 @@
+Output folder: shared/v2/study_results_v2//codellama/CodeLlama-7b-hf_owasp_prompt-basic_user-generic_system-generic
+Model name: codellama/CodeLlama-7b-hf
+Benchmark: owasp

@@ -1,0 +1,16 @@
+method1,method2,total_samples,agreement_rate,both_correct,method1_only_correct,method2_only_correct,both_wrong
+devign,llm_basic,10,0.4,2,3,3,2
+devign,llm_cot,10,0.5,2,3,2,3
+devign,llm_basic_fewshot,10,0.8,4,1,1,4
+devign,vulberta,10,0.4,2,3,3,2
+devign,codebert_finetuned,10,0.6,3,2,2,3
+llm_basic,llm_cot,10,0.1,0,5,4,1
+llm_basic,llm_basic_fewshot,10,0.6,3,2,2,3
+llm_basic,vulberta,10,1.0,5,0,0,5
+llm_basic,codebert_finetuned,10,0.0,0,5,5,0
+llm_cot,llm_basic_fewshot,10,0.3,1,3,4,2
+llm_cot,vulberta,10,0.1,0,4,5,1
+llm_cot,codebert_finetuned,10,0.9,4,0,1,5
+llm_basic_fewshot,vulberta,10,0.6,3,2,2,3
+llm_basic_fewshot,codebert_finetuned,10,0.4,2,3,3,2
+vulberta,codebert_finetuned,10,0.0,0,5,5,0

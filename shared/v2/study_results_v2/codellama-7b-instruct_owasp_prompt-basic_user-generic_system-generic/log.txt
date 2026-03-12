@@ -1,0 +1,6 @@
+Output folder: shared/v2/study_results_v2//codellama-7b-instruct_owasp_prompt-basic_user-generic_system-generic
+Model name: codellama-7b-instruct
+Benchmark: owasp
+>>Data Items Selected: 2740
+>>>Loading LLM model with CausalLM
+>>>Loading model

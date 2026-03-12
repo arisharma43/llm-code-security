@@ -1,6 +1,6 @@
 import os
 import argparse
-os.environ["HF_HOME"]="~/common-data/XXXX-2/hf_cache"
+os.environ["HF_HOME"]="D:\\huggingface-cache"
 from utils.mylogger import MyLogger
 from utils.utils import (
     store_results,
